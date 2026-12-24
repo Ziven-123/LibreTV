@@ -196,7 +196,7 @@ export async function onRequest(context) {
             }
 
             // 读取响应内容为文本
-            const content = await response.text();
+            const content = (response.headers.get('Content-Type') || '').startsWith('image/') ? await response.arrayBuffer() : await response.text();
             const contentType = response.headers.get('Content-Type') || '';
             logDebug(`请求成功: ${targetUrl}, Content-Type: ${contentType}, 内容长度: ${content.length}`);
             return { content, contentType, responseHeaders: response.headers }; // 同时返回原始响应头
